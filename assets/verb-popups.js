@@ -7,10 +7,15 @@
     er:{preterite:['í','iste','ió','imos','ieron'],imperfect:['ía','ías','ía','íamos','ían'],future:['é','ás','á','emos','án']},
     ir:{preterite:['í','iste','ió','imos','ieron'],imperfect:['ía','ías','ía','íamos','ían'],future:['é','ás','á','emos','án']}
   };
+  function pronunciation(form,source){
+    if(source)return source;
+    if(window.spanishPronunciation&&window.spanishPronunciation[form])return window.spanishPronunciation[form];
+    return 'pronunciation unavailable';
+  }
   function forms(verb){
     const ending=verb.infinitive.slice(-2),stem=verb.infinitive.slice(0,-2),rule=endings[ending];
     if(!rule)return null;
-    return {present:verb.present,preterite:rule.preterite.map(x=>stem+x),imperfect:rule.imperfect.map(x=>stem+x),future:rule.future.map(x=>verb.infinitive+x)};
+    return {present:verb.present, presentPronunciation:verb.presentPronunciation||[], preterite:rule.preterite.map(x=>stem+x), imperfect:rule.imperfect.map(x=>stem+x), future:rule.future.map(x=>verb.infinitive+x)};
   }
   function open(verb){
     const conjugations=forms(verb),modal=document.createElement('dialog');
@@ -21,11 +26,11 @@
       const table=document.createElement('table');
       table.innerHTML='<caption>Conjugation preview</caption><thead><tr><th>Subject</th><th>Present</th><th>Preterite</th><th>Imperfect</th><th>Future</th></tr></thead>';
       const body=document.createElement('tbody');
-      persons.forEach((person,i)=>{const row=document.createElement('tr');[person,conjugations.present[i]||'—',conjugations.preterite[i],conjugations.imperfect[i],conjugations.future[i]].forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell)});body.append(row)});
+      persons.forEach((person,i)=>{const row=document.createElement('tr');[[person,''],[conjugations.present[i]||'—',conjugations.presentPronunciation[i]],[conjugations.preterite[i],''],[conjugations.imperfect[i],''],[conjugations.future[i],'']].forEach(([value,pron])=>{const cell=document.createElement('td');cell.textContent=value;const small=document.createElement('small');small.className='written-pronunciation';small.textContent=pronunciation(value,pron);cell.append(document.createElement('br'),small);row.append(cell)});body.append(row)});
       table.append(body);modal.append(table);
       modal.insertAdjacentHTML('beforeend','<p class="verb-note">Present forms come from the chapter entry. Past and future columns use regular-pattern previews; check an advanced reference for irregular forms.</p>');
     }
-    if(verb.examples.length){const list=verb.examples.map(example=>'<li>'+example+'</li>').join('');modal.insertAdjacentHTML('beforeend','<h3>Chapter examples</h3><ul>'+list+'</ul>');}
+    if(verb.examples.length){const list=document.createElement('ul');verb.examples.forEach(example=>{const item=document.createElement('li');item.textContent=example.es+' — '+example.en;list.append(item)});modal.insertAdjacentHTML('beforeend','<h3>Chapter examples</h3>');modal.append(list);}
     document.body.append(modal);modal.showModal();modal.addEventListener('close',()=>modal.remove());
   }
   links.forEach(link=>link.addEventListener('click',()=>open(JSON.parse(link.dataset.verb))));
