@@ -17,3 +17,4 @@
 .word-preview h2:first-child{margin:0;border:0}
 .word-preview .lesson-image{width:min(160px,100%);margin:auto}
 .word-preview figure{text-align:center;margin:8px;font-size:.8rem}
+.index-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.index-controls input,.index-controls select{flex:1;min-width:220px}.index-stats{color:#465963}.index-group{padding:0;background:#f8fbfb;border:1px solid #dce4e8}.index-group h2{margin:0;padding:12px 16px;background:#edf4f4;border:0}.index-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;padding:12px}.index-card{padding:10px;background:white;border:1px solid #dce4e8;border-radius:8px}.index-card a{font-weight:700}.index-card span{display:block}.index-card small{display:block;color:#60717a;font-size:.8rem;margin-top:3px}
